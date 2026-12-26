@@ -23,7 +23,6 @@
 
 This is the official repo for our paper [Generative Language Recontsurction from Brain Recordings](https://arxiv.org/abs/2311.09889) accepted by Nature Communications Bioligy. Language generation from brain recordings is a novel approach that supports direct language generation with BCIs (brain-computer interfaces) without pre-defineng or pre-generating language candidates to select from.
 
-
 ## Quick Start
 We have provided an example dataset to facilitate the replication of experiments. To run the example dataset, you can go into the sub-directory *language_generation/src* and use the following command:
 
@@ -132,6 +131,9 @@ The meaning of hyper parameters are listed below:
 | results_path | path to save model results |
 | dataset_path | path to the downloaded dataset |
 | shuffle_times | permutation times for PerBrainLLM |
+
+For the training commands and split definitions used in the Llama-2-7B and Qwen3-4B experiments, see the [experiment log](exp_log/README.md#replay-the-experiments).
+The [RTX 5090 experiment log](exp_log/README.md) includes commands and results for Llama-2-7B and Qwen3-4B across five Pereira folds and one grouped split each for Huth and Narratives. A [single-split HTML report](exp_log/BrainLLM-Single-Fold-Experiment-Log.html) is also available for offline viewing.
 
 ### Model Evaluation
 To evaluate the model with different prompt input, i.e., BrainLLM, PerBrainLLM, and LLM, you can specify the parameter *-input_method* as *normal*, *permutated*, *without_brain*, respectively. To test the model performance without any text prompt, you should train and evaluate the model while setting *-input_method* as *without_text*.
